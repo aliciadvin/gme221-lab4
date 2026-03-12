@@ -35,3 +35,18 @@ Which spatial weights method do you think best represents the spatial relationsh
 
 Why is it important to visualize spatial weights before computing Moran’s I?
 What potential analytical mistakes could occur if the neighborhood structure is incorrect?
+
+**Global Autocorrelation**
+
+What does positive Moran’s I indicate?
+
+Why is the p-value required for interpretation?
+
+What would Moran’s I near zero suggest?
+
+What is the role of the attribute in computing Moran’s I?
+Why the choice of attribute (e.g., ass_ass_va vs ass_market) matters.
+
+How the spatial autocorrelation result might change when a different attribute is analyzed.
+
+Why Moran’s I requires both: a spatial weights matrix, and an attribute variable.
