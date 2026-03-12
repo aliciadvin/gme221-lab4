@@ -15,6 +15,7 @@
 ## Reflection
 
 **Interpreting the Neighborhood Structure**
+
 How does the spatial weights graph represent neighborhood relationships? 
 Explain how parcel centroids and connecting lines correspond to nodes and edges in a spatial network.
 
@@ -36,7 +37,8 @@ Which spatial weights method do you think best represents the spatial relationsh
 Why is it important to visualize spatial weights before computing Moran’s I?
 What potential analytical mistakes could occur if the neighborhood structure is incorrect?
 
-**Global Autocorrelation**
+
+**Global Spatial Autocorrelation**
 
 What does positive Moran’s I indicate?
 
@@ -50,3 +52,31 @@ Why the choice of attribute (e.g., ass_ass_va vs ass_market) matters.
 How the spatial autocorrelation result might change when a different attribute is analyzed.
 
 Why Moran’s I requires both: a spatial weights matrix, and an attribute variable.
+
+
+**Local Spatial Autocorrelation**
+
+What is the difference between Global Moran’s I and Local Moran’s I?
+Explain how each statistic describes spatial autocorrelation at different spatial scales.
+
+How are hotspots and coldspots identified using Local Moran’s I?
+Explain how the values of the statistic and the p-value determine whether a parcel belongs to a cluster.
+
+Where do hotspots appear in your dataset?
+Describe the spatial location of clusters of high values.
+What geographic or urban factors might explain this pattern?
+
+Where do coldspots appear in your dataset?
+Are there areas where low values cluster together?
+What spatial processes might explain these patterns?
+
+Did you observe any spatial outliers?
+A spatial outlier occurs when a parcel has a value very different from its neighbors. Explain how such cases appear in the dataset.
+
+How does changing the spatial weights method affect Local Moran’s I results?
+Repeat the analysis using another spatial weights method (e.g., KNN or distance). Do the hotspot locations change?
+
+How does changing the attribute affect the spatial clusters?
+Run Local Moran’s I for: ass_ass_va and ass_market
+Compare the hotspot patterns.
+Why might these attributes produce different spatial clusters?
