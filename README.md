@@ -26,11 +26,11 @@ Because each method uses different rules, the network of neighbors can look diff
 
 Changing parameters affects how many connections each parcel has. For example, increasing the number of neighbors in KNN or increasing the distance limit means each parcel will connect to more parcels. This creates more lines in the network. If the values are lowered, there will be fewer connections, and the network becomes more spread out.
 
-**Does increasing K or distance create a denser spatial network? Explain how this might affect the strength of spatial autocorrelation.**
+Changing the threshold of K or distance also has its effects. Increasing K or the distance creates a denser spatial network because each parcel becomes connected to a larger number of neighbors. But, this doesn’t always make spatial autocorrelation stronger. It may capture broader regional patterns, making the statistic more stable by having more observations, but it can also blur local differences by including farther parcels, which may weaken smaller, nearby patterns.
 
-For parcel data, contiguity weights often work best. This is because parcels usually influence the parcels that directly touch them. Things like land use, property values, and development are often affected by the parcels right next to them, so using shared boundaries makes sense for representing these relationships.
+I think for parcel data, contiguity weights might work best. This is because parcels usually influence the parcels near them. Things like land use, property values, and development are often affected by the parcels right next to them, so using shared boundaries might make sense for representing these relationships.
 
-It is important to visualize spatial weights first to make sure the neighbor connections are correct. If the weights are incorrectly specified such as connecting parcels that are too distant or failing to include important neighbors, the resulting Moran’s I statistics may produce misleading interpretations of spatial autocorrelation. Visualization ensures that the spatial network structure aligns with the expected geographic relationships in the dataset.
+Ultimately, it is important to visualize spatial weights first to make sure the neighbor connections are correct. If the weights are incorrectly specified such as connecting parcels that are too distant or failing to include important neighbors, the resulting Moran’s I may produce misleading interpretations of spatial autocorrelation. Visualization ensures that the spatial network structure aligns with the expected geographic relationships in the dataset.
 
 **Global Spatial Autocorrelation**
 
