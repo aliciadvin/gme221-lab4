@@ -1,14 +1,18 @@
-# GmE 221 – Laboratory Exercise 3
+# GmE 221 – Laboratory Exercise 4
 
 ## Overview
+This laboratory performs spatial autocorrelation and cluster detection analysis on parcel attribute data using Python. Parcel geometries are retrieved from PostGIS and converted into centroid representations. Spatial weights matrices are constructed using different neighborhood definitions, including contiguity, k-nearest neighbors, and distance-based methods. Global Moran’s I is computed to evaluate overall spatial autocorrelation in the dataset, while Local Moran’s I is used to identify clusters such as hotspots, coldspots, and spatial outliers. The resulting cluster classifications are exported as GeoJSON for visualization and interpretation in QGIS.
 
 ---
 
 ## How to Run 
-
+1. Activate the virtual environment 
+2. Run `analysis.py` to execute 
+3. Load the generated files in QGIS for visualization
 ---
 
 ## Outputs 
+- spatial_clusters.geojson
 
 ---
 
@@ -16,67 +20,45 @@
 
 **Interpreting the Neighborhood Structure**
 
-How does the spatial weights graph represent neighborhood relationships? 
-Explain how parcel centroids and connecting lines correspond to nodes and edges in a spatial network.
+The spatial weights graph shows how parcels are connected to their neighbors. Each parcel is represented by a centroid, and these centroids act like nodes in a network. Lines connect the centroids to show which parcels are considered neighbors. These connections are created based on a chosen neighborhood definition such as contiguity, distance threshold, or k-nearest neighbors. This network helps spatial analysis focus on how places influence nearby places.
 
-Change the spatial weights method and rerun the visualization. Compare the following methods:
-- contiguity weights
-- K-nearest neighbors (KNN)
-- distance-based weights
-How does the structure of the neighbor graph change?
+Because each method uses different rules, the network of neighbors can look different. With contiguity, parcels are connected only if they share a boundary, so the network looks close to the parcel topology. With K-nearest neighbors (KNN), each parcel connects to a fixed number of closest parcels based on distance which means it produces a uniform number of connections per node. With distance weights, parcels connect to any other parcels within a certain distance. 
 
-Modify the parameter of one method.
-Examples: increase K in KNN, increase the distance threshold in distance-based weights
-What changes do you observe in the connectivity of the spatial graph?
+Changing parameters affects how many connections each parcel has. For example, increasing the number of neighbors in KNN or increasing the distance limit means each parcel will connect to more parcels. This creates more lines in the network. If the values are lowered, there will be fewer connections, and the network becomes more spread out.
 
-Does increasing K or distance create a denser spatial network?
-Explain how this might affect the strength of spatial autocorrelation.
+**Does increasing K or distance create a denser spatial network? Explain how this might affect the strength of spatial autocorrelation.**
 
-Which spatial weights method do you think best represents the spatial relationships of parcels in your dataset? Justify your answer conceptually.
+For parcel data, contiguity weights often work best. This is because parcels usually influence the parcels that directly touch them. Things like land use, property values, and development are often affected by the parcels right next to them, so using shared boundaries makes sense for representing these relationships.
 
-Why is it important to visualize spatial weights before computing Moran’s I?
-What potential analytical mistakes could occur if the neighborhood structure is incorrect?
-
+It is important to visualize spatial weights first to make sure the neighbor connections are correct. If the weights are incorrectly specified such as connecting parcels that are too distant or failing to include important neighbors, the resulting Moran’s I statistics may produce misleading interpretations of spatial autocorrelation. Visualization ensures that the spatial network structure aligns with the expected geographic relationships in the dataset.
 
 **Global Spatial Autocorrelation**
 
-What does positive Moran’s I indicate?
+A positive Moran’s I value means that similar values tend to be grouped together in space. Parcels with high values tend to be located near other parcels with high values, while parcels with low values tend to be near other parcels with low values. This shows that the data is not randomly spread out but forms clusters.
 
-Why is the p-value required for interpretation?
+To understand whether this clustering is meaningful, we also look at the p-value. The p-value measures the statistical significance of the Moran’s I statistic. It tells us the chance that the pattern we see could happen randomly. If the p-value is very small, it means the clustering probably did not happen by chance, and we can say that a significant spatial pattern exists.
 
-What would Moran’s I near zero suggest?
+On the other hand, the value of Moran’s I tells us something else. If it is close to zero, it means there is little or no spatial pattern in the data. This means that the parcel values are spread randomly across the area, and the value of one parcel does not seem to be related to the values of nearby parcels.
 
-What is the role of the attribute in computing Moran’s I?
-Why the choice of attribute (e.g., ass_ass_va vs ass_market) matters.
+To measure these patterns, the analysis needs an attribute variable. This attribute is the value assigned to each parcel, such as assessed value or market value. Moran’s I works by comparing the value of each parcel with the average value of its neighbors to see if they are similar or different.
 
-How the spatial autocorrelation result might change when a different attribute is analyzed.
+Because of this, changing the attribute variable can change the results. Different attributes may have different spatial patterns and thus different spatial autocorrelation results. For example, assessed values might be based on official property assessments, while market values might reflect economic demand, or neighborhood attractiveness. These differences can lead to different clustering patterns on the map.
 
-Why Moran’s I requires both: a spatial weights matrix, and an attribute variable.
+For Moran’s I to work, it needs both the attribute values and the spatial relationships between parcels. The attribute provides the variable being analyzed, while the spatial weights matrix defines which parcels are considered neighbors. Without the attribute there would be nothing to compare, and without the neighbor relationships the analysis would not know how locations influence each other.
 
 
 **Local Spatial Autocorrelation**
 
-What is the difference between Global Moran’s I and Local Moran’s I?
-Explain how each statistic describes spatial autocorrelation at different spatial scales.
+Global Moran’s I measures the overall spatial autocorrelation across the whole study area. It tells us whether similar values tend to cluster together or are spread out randomly. On the other hand, Local Moran’s I looks at each parcel individually to find specific places where clusters or unusual patterns happen. This helps us see smaller local patterns that might not be obvious from the global result.
 
-How are hotspots and coldspots identified using Local Moran’s I?
-Explain how the values of the statistic and the p-value determine whether a parcel belongs to a cluster.
+Because Local Moran’s I focuses on individual locations, it can help identify hotspots and coldspots. A hotspot happens when a parcel with a high value is surrounded by other parcels that also have high values. In contrast, a coldspot occurs when a parcel with a low value is surrounded by neighbors with low values. The Local Moran’s I statistic tells us how similar a parcel’s value is compared to the values of the parcels around it, while the p-value tells us if this similarity is significant or just happened by chance.
 
-Where do hotspots appear in your dataset?
-Describe the spatial location of clusters of high values.
-What geographic or urban factors might explain this pattern?
+In the dataset, hotspots are found in the middle and southern parts of the area. Based on the area's landuse, tbe southern part is a commercial industrial zone. This could explain why hotspots appear there or near there, since these areas usually have higher values due to stronger economic activity or better accessibility.
 
-Where do coldspots appear in your dataset?
-Are there areas where low values cluster together?
-What spatial processes might explain these patterns?
+On the other hand, the coldspots in the dataset seem to scattered across the area but most of them are not clustered together. There is one group of coldspots that cluster together in the southeast when distance weight is used with the variable of market value. This might be due to land use patterns—such as residential zones with lower development or areas with less commercial activity. Other limitations such as irregular parcel shapes or lack of direct road access may also be a factor.
 
-Did you observe any spatial outliers?
-A spatial outlier occurs when a parcel has a value very different from its neighbors. Explain how such cases appear in the dataset.
+However, not all patterns are clusters. Sometimes we find spatial outliers, which are parcels whose values are very different from their neighbors. An example is a low-value parcel being surrounded by high-value parcels or vice versa. These patterns may show because of special zoning, unique land uses, or unusual property features. There is one example in the dataset where one low-value parcel is surrounded by high-value ones. Based on its location in OpenStreetMap, the parcel does not seem to have a direct access to the road and is enclosed by surrounding properties. This limited accessibility may have contributed to its lower valuation compared to its neighbors.
 
-How does changing the spatial weights method affect Local Moran’s I results?
-Repeat the analysis using another spatial weights method (e.g., KNN or distance). Do the hotspot locations change?
+Another factor that can affect these patterns is the spatial weights method, which defines how parcels are considered neighbors. If we change the method, the connections between parcels also change.
 
-How does changing the attribute affect the spatial clusters?
-Run Local Moran’s I for: ass_ass_va and ass_market
-Compare the hotspot patterns.
-Why might these attributes produce different spatial clusters?
+Different attributes may produce different spatial clusters because they represent different processes. Assessed values may reflect government valuation policies, while market values may reflect economic demand and accessibility. The hotspot and coldspot patterns may shift depending on which attribute is analyzed.

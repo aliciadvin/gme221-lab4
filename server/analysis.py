@@ -27,7 +27,7 @@ gdf = gpd.read_postgis(sql_query, engine, geom_col="geom")
 # print(gdf.head()) 
 # print("CRS:", gdf.crs)
 
-w = knn_weights(gdf) 
+w = distance_weights(gdf) 
 
 # print("Neighbors:", w.neighbors)
 
@@ -42,7 +42,7 @@ moran_I, p_value = calculate_global_morans_I(gdf, w, attribute)
 
 # print("p-value:", p_value)
 
-local = Moran_Local(gdf["ass_ass_va"], w)
+local = Moran_Local(gdf["ass_market"], w)
 
 gdf["local_I"] = local.Is
 gdf["p_value"] = local.p_sim
